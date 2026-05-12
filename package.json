@@ -1,0 +1,121 @@
+{
+  "name": "piece-novel-view",
+  "displayName": "piece-novel-view",
+  "description": "piece-novel-view",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:novelConsoleView.openNovel",
+    "onCommand:novelConsoleView.prevChapter",
+    "onCommand:novelConsoleView.nextChapter",
+    "onView:novelConsoleView-chapterList",
+    "onView:novelConsoleView-reader",
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "novelConsoleView-activity",
+          "title": "piece",
+          "icon": "media/book.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "novelConsoleView-panel",
+          "title": "piece阅读",
+          "icon": "media/book-panel.svg"
+        }
+      ]
+    },
+    "views": {
+      "novelConsoleView-activity": [
+        {
+          "id": "novelConsoleView-chapterList",
+          "name": "章节列表"
+        }
+      ],
+      "novelConsoleView-panel": [
+        {
+          "id": "novelConsoleView-reader",
+          "name": "piece",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "novelConsoleView.openNovel",
+        "title": "piece: 打开本地piece文件"
+      },
+      {
+        "command": "novelConsoleView.prevChapter",
+        "title": "piece: 上一章"
+      },
+      {
+        "command": "novelConsoleView.nextChapter",
+        "title": "piece: 下一章"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "novelConsoleView.openNovel",
+          "when": "view == novelConsoleView-chapterList",
+          "group": "navigation"
+        },
+        {
+          "command": "novelConsoleView.prevChapter",
+          "when": "view == novelConsoleView-reader",
+          "group": "navigation"
+        },
+        {
+          "command": "novelConsoleView.nextChapter",
+          "when": "view == novelConsoleView-reader",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "novelConsoleView.openNovel",
+          "when": "view == novelConsoleView-chapterList",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "iconv-lite": "^0.6.3",
+    "jschardet": "^3.1.4"
+  },
+  "scripts": {
+    "vscode:prepublish": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "esbuild": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "esbuild-watch": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "pnpm run compile && pnpm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "build": "pnpm run vscode:prepublish && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.102.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.28.0",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "vsce": "2.5.1"
+  }
+}
